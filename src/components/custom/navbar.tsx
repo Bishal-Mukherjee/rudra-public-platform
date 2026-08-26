@@ -95,7 +95,7 @@ export function Navbar() {
           </nav> */}
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link
+            {/* <Link
               to="/report"
               className={cn(
                 "rounded-md px-2.5 py-1 text-xs font-medium md:hidden",
@@ -103,7 +103,7 @@ export function Navbar() {
               )}
             >
               Report
-            </Link>
+            </Link> */}
             {isReport && (
               <Button
                 variant="outline"

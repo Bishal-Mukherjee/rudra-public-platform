@@ -54,25 +54,48 @@ export function DistrictMap({
   const hasData = districts.some((d) => d.value > 0)
 
   useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
     let cancelled = false
+    let geoData: GeoJSON.FeatureCollection | null = null
+    let frame = 0
+
+    const draw = () => {
+      if (cancelled || !geoData || !containerRef.current) return
+      const node = containerRef.current
+      if (node.clientWidth < 8 || node.clientHeight < 8) return
+      drawMap(node, geoData, districts, accentColor, setTooltip)
+    }
+
+    const scheduleDraw = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(draw)
+    }
 
     loadDistrictGeo()
       .then((geo) => {
-        if (cancelled || !containerRef.current) return
-        drawMap(containerRef.current, geo, districts, accentColor, setTooltip)
+        if (cancelled) return
+        geoData = geo
+        draw()
         setStatus("ready")
       })
       .catch(() => {
         if (!cancelled) setStatus("error")
       })
 
+    const observer = new ResizeObserver(scheduleDraw)
+    observer.observe(container)
+
     return () => {
       cancelled = true
+      cancelAnimationFrame(frame)
+      observer.disconnect()
     }
   }, [districts, accentColor])
 
   return (
-    <div className="relative h-[420px] w-full">
+    <div className="relative h-72 w-full min-w-0 overflow-hidden sm:h-105">
       {status === "loading" && (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
           Loading map…
@@ -90,7 +113,7 @@ export function DistrictMap({
           </span>
         </div>
       )}
-      <div ref={containerRef} className="size-full" />
+      <div ref={containerRef} className="size-full overflow-hidden" />
       {tooltip && (
         <div
           className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-popover px-2.5 py-1.5 text-xs whitespace-nowrap text-popover-foreground shadow-md"
@@ -123,20 +146,34 @@ function drawMap(
   const maxValue = Math.max(...Object.values(dataMap), 1)
 
   const width = container.clientWidth || 640
-  const height = 420
+  const height = container.clientHeight || 280
+  const pad = 8
 
   const svg = d3
     .select(container)
     .append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", "100%")
+    .attr("width", width)
     .attr("height", height)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("display", "block")
+    .style("max-width", "100%")
+    .style("max-height", "100%")
+    .style("overflow", "hidden")
 
-  const projection = d3.geoMercator().fitSize([width - 20, height - 20], geo)
+  const projection = d3
+    .geoMercator()
+    .fitExtent(
+      [
+        [pad, pad],
+        [width - pad, height - pad],
+      ],
+      geo
+    )
   const path = d3.geoPath().projection(projection)
   const color = d3.interpolateRgb("#e7f2f3", accentColor)
 
-  const g = svg.append("g").attr("transform", "translate(10,10)")
+  const g = svg.append("g")
 
   g.selectAll("path")
     .data(geo.features)

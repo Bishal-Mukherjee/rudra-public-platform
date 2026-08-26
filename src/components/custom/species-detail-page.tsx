@@ -41,7 +41,7 @@ export function SpeciesDetailPage() {
   return (
     <div className="bg-background text-foreground">
       {/* SUB-NAV */}
-      <div className="sticky top-14 z-30 border-b border-border bg-background/95 backdrop-blur">
+      <div className="sticky top-14 z-30 hidden border-b border-border bg-background/95 backdrop-blur md:block">
         <div className="mx-auto flex max-w-5xl gap-6 overflow-x-auto px-6 sm:px-8">
           {TABS.map((tab) => {
             const isActive = tab.id === activeTab
@@ -67,7 +67,7 @@ export function SpeciesDetailPage() {
       {/* OVERVIEW */}
       <section
         id="overview"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 pt-10 sm:px-8"
+        className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pt-10 sm:px-8"
       >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div className="relative aspect-4/3 overflow-hidden rounded-2xl border">
@@ -131,7 +131,7 @@ export function SpeciesDetailPage() {
       </section>
 
       {/* ECOLOGY */}
-      <section className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-14 sm:px-8">
+      <section className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-14 sm:px-8">
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Ecology
         </div>
@@ -153,7 +153,7 @@ export function SpeciesDetailPage() {
       {/* IDENTIFICATION */}
       <section
         id="identification"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-14 sm:px-8"
+        className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-14 sm:px-8"
       >
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Field marks
@@ -176,7 +176,7 @@ export function SpeciesDetailPage() {
       {/* DISTRIBUTION */}
       <section
         id="distribution"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-14 sm:px-8"
+        className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-14 sm:px-8"
       >
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Distribution
@@ -192,7 +192,7 @@ export function SpeciesDetailPage() {
           {detail.distribution}
         </p>
 
-        <div className="mb-10 rounded-xl border border-border p-4">
+        <div className="mb-10 overflow-hidden rounded-xl border border-border p-4">
           <DistrictMap key={species.key} districts={detail.districts} />
           <div className="mt-4 flex items-center justify-end gap-2 text-xs text-foreground/55">
             <span>Low</span>
@@ -202,47 +202,7 @@ export function SpeciesDetailPage() {
         </div>
 
         {detail.districts.length > 0 ? (
-          <>
-            <div className="flex h-52 items-end gap-3.5 border-b border-border">
-              {detail.districts.map((d) => {
-                const maxValue = Math.max(
-                  ...detail.districts.map((x) => x.value)
-                )
-                return (
-                  <div
-                    key={d.label}
-                    className="flex h-full flex-1 flex-col items-center justify-end gap-2"
-                  >
-                    <div className="text-xs font-semibold text-foreground/70 tabular-nums">
-                      {d.value}
-                    </div>
-                    <div
-                      className="w-full max-w-11 rounded-t-md"
-                      style={{
-                        height: maxValue
-                          ? `${Math.round((d.value / maxValue) * 140)}px`
-                          : 0,
-                        backgroundColor:
-                          d.label === "Others"
-                            ? "rgba(2,151,166,0.35)"
-                            : "rgba(2,151,166,0.75)",
-                      }}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-            <div className="flex gap-3.5 pt-2">
-              {detail.districts.map((d) => (
-                <div
-                  key={d.label}
-                  className="flex-1 text-center text-[11px] text-foreground/60"
-                >
-                  {d.label}
-                </div>
-              ))}
-            </div>
-          </>
+          <DistrictBarChart districts={detail.districts} />
         ) : (
           <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-border text-sm text-foreground/55">
             No district-level sightings yet.
@@ -251,7 +211,7 @@ export function SpeciesDetailPage() {
       </section>
 
       {/* SEASONALITY */}
-      <section className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-14 sm:px-8">
+      <section className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-14 sm:px-8">
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Seasonality
         </div>
@@ -261,7 +221,7 @@ export function SpeciesDetailPage() {
         <p className="mb-6 text-xs text-foreground/55">
           Sightings by month, showing seasonal concentration.
         </p>
-        <div className="rounded-xl border border-border p-6">
+        <div className="rounded-xl border border-border p-4 sm:p-6">
           <SeasonalChart monthVals={detail.monthVals} />
         </div>
       </section>
@@ -269,7 +229,7 @@ export function SpeciesDetailPage() {
       {/* HABITAT */}
       <section
         id="habitat"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-16 sm:px-8"
+        className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-16 sm:px-8"
       >
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Habitat
@@ -292,7 +252,7 @@ export function SpeciesDetailPage() {
       {/* CONSERVATION */}
       <section
         id="conservation"
-        className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-16 sm:px-8"
+        className="mx-auto max-w-5xl scroll-mt-20 md:scroll-mt-28 px-6 pb-16 sm:px-8"
       >
         <div className="mb-2 text-xs font-bold tracking-wide text-[#0297A6] uppercase">
           Action
@@ -314,7 +274,7 @@ export function SpeciesDetailPage() {
       </section>
 
       {/* RELATED */}
-      <section className="scroll-mt-28 bg-muted/40 py-14">
+      <section className="scroll-mt-20 md:scroll-mt-28 bg-muted/40 py-14">
         <div className="mx-auto max-w-5xl px-6 sm:px-8">
           <h2 className="mb-6 font-display text-2xl font-medium">
             Related species
@@ -345,5 +305,81 @@ export function SpeciesDetailPage() {
         </div>
       </section>
     </div>
+  )
+}
+
+function DistrictBarChart({
+  districts,
+}: {
+  districts: { label: string; value: number }[]
+}) {
+  const maxValue = Math.max(...districts.map((d) => d.value), 1)
+  const barColor = (label: string) =>
+    label === "Others" ? "rgba(2,151,166,0.35)" : "rgba(2,151,166,0.75)"
+
+  return (
+    <>
+      <div className="flex flex-col gap-3 md:hidden">
+        {districts.map((d) => (
+          <div
+            key={d.label}
+            className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_auto] items-center gap-2.5"
+          >
+            <div className="truncate text-xs text-foreground/70" title={d.label}>
+              {d.label}
+            </div>
+            <div className="h-5 overflow-hidden rounded-md bg-muted">
+              <div
+                className="h-full rounded-md"
+                style={{
+                  width: `${(d.value / maxValue) * 100}%`,
+                  backgroundColor: barColor(d.label),
+                }}
+              />
+            </div>
+            <div className="min-w-8 text-right text-xs font-semibold text-foreground/70 tabular-nums">
+              {d.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
+        <div
+          className="min-w-full"
+          style={{ minWidth: Math.max(districts.length * 72, 480) }}
+        >
+          <div className="flex h-52 items-end gap-3.5 border-b border-border">
+            {districts.map((d) => (
+              <div
+                key={d.label}
+                className="flex h-full min-w-12 flex-1 flex-col items-center justify-end gap-2"
+              >
+                <div className="text-xs font-semibold text-foreground/70 tabular-nums">
+                  {d.value}
+                </div>
+                <div
+                  className="w-full max-w-11 rounded-t-md"
+                  style={{
+                    height: `${Math.round((d.value / maxValue) * 140)}px`,
+                    backgroundColor: barColor(d.label),
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-3.5 pt-2">
+            {districts.map((d) => (
+              <div
+                key={d.label}
+                className="min-w-12 flex-1 text-center text-[11px] leading-tight text-foreground/60"
+              >
+                {d.label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
