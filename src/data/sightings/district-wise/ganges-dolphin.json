@@ -1,0 +1,11 @@
+[
+  { "label": "PURBA_BARDHAMAN", "value": "567" },
+  { "label": "WEST_MEDINIPUR", "value": "19" },
+  { "label": "NADIA", "value": "18" },
+  { "label": "KOLKATA", "value": "12" },
+  { "label": "MURSHIDABAD", "value": "10" },
+  { "label": "HOOGHLY", "value": "5" },
+  { "label": "HOWRAH", "value": "3" },
+  { "label": "SOUTH_24_PARAGANAS", "value": "3" },
+  { "label": "Others", "value": "5" }
+]
