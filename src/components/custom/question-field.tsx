@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { Controller, useFormContext, useWatch } from "react-hook-form"
 
 import { DateTimePicker } from "@/components/custom/date-time-picker"
@@ -31,7 +32,8 @@ export interface QuestionFieldProps {
  * entirely when the topic is gated behind another field's value.
  */
 export function QuestionField({ question }: QuestionFieldProps) {
-  const { control } = useFormContext<SightingFormValues>()
+  const { control, setValue, clearErrors } =
+    useFormContext<SightingFormValues>()
   const { language } = useLanguage()
   const label = question.label[language]
 
@@ -40,8 +42,20 @@ export function QuestionField({ question }: QuestionFieldProps) {
     control,
     name: dependency?.dependsOn ?? question.topic,
   })
+  const isVisible = !dependency || dependency.isVisible(dependencyValue)
 
-  if (dependency && !dependency.isVisible(dependencyValue)) {
+  useEffect(() => {
+    if (isVisible) return
+    clearErrors(question.topic)
+    if (question.type === "MULTI-SELECT") {
+      setValue(question.topic, [], {
+        shouldDirty: false,
+        shouldValidate: false,
+      })
+    }
+  }, [clearErrors, isVisible, question.topic, question.type, setValue])
+
+  if (!isVisible) {
     return null
   }
 

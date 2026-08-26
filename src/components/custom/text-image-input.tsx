@@ -61,9 +61,12 @@ export function TextImageInput({
     }
   }
 
+  const atLimit = value.files.length >= MAX_UPLOAD_FILES
+
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: { "image/*": [] },
     maxSize: MAX_UPLOAD_FILE_SIZE,
+    disabled: atLimit,
     onDrop: (acceptedFiles: File[], rejections: FileRejection[]) => {
       const errors: string[] = []
 
@@ -124,17 +127,25 @@ export function TextImageInput({
         <div
           {...getRootProps()}
           className={cn(
-            "flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors",
-            isDragActive
-              ? "border-[#28537D] bg-[#28537D]/5"
-              : "border-border bg-[#E8E7E7]/25 hover:bg-[#E8E7E7]/40"
+            "flex flex-col items-center gap-2 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors",
+            atLimit
+              ? "cursor-not-allowed border-border bg-muted/50 opacity-60"
+              : isDragActive
+                ? "cursor-pointer border-[#28537D] bg-[#28537D]/5"
+                : "cursor-pointer border-border bg-[#E8E7E7]/25 hover:bg-[#E8E7E7]/40"
           )}
         >
           <input {...getInputProps()} />
           <UploadCloud className="size-6 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
-            Drag and drop images here, or{" "}
-            <span className="font-medium text-[#28537D]">browse files</span>
+            {atLimit ? (
+              `Maximum of ${MAX_UPLOAD_FILES} images added. Remove one to upload another.`
+            ) : (
+              <>
+                Drag and drop images here, or{" "}
+                <span className="font-medium text-[#28537D]">browse files</span>
+              </>
+            )}
           </p>
           <p className="text-xs text-muted-foreground">
             Up to {MAX_UPLOAD_FILES} images. Maximum file size 5MB.

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 import riverAtDusk from "@/assets/river_at_dusk.jpg"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -17,6 +17,7 @@ import {
 } from "@/lib/habitat-data"
 
 export function HomePage() {
+  const navigate = useNavigate()
   const [habitatFilter, setHabitatFilter] = useState<Habitat | null>(null)
 
   const visibleSpecies = habitatFilter
@@ -277,7 +278,7 @@ export function HomePage() {
           <Button
             size="lg"
             className="w-fit bg-[#0297A6] text-white hover:bg-[#0297A6]/85"
-            disabled
+            onClick={() => navigate("/report")}
           >
             Submit a sighting
           </Button>

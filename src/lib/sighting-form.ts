@@ -207,7 +207,9 @@ function schemaForQuestion(question: Question): z.ZodType {
       schema = z.string().min(1, requiredMessage)
       break
     case "MULTI-SELECT":
-      schema = z.array(z.string()).min(1, "Select at least one option")
+      schema = isOptional
+        ? z.array(z.string())
+        : z.array(z.string()).min(1, "Select at least one option")
       break
     case "SPECIES-AGEGROUP-SELECT":
       schema = z.record(z.string(), z.record(z.string(), z.number()))
@@ -227,6 +229,23 @@ export function buildFormSchema(questions: Question[]) {
   }
 
   return z.object(shape).superRefine((values, ctx) => {
+    for (const [topic, dependency] of Object.entries(FIELD_DEPENDENCIES)) {
+      const question = questions.find((candidate) => candidate.topic === topic)
+      if (!question) continue
+      if (!dependency.isVisible(values[dependency.dependsOn])) continue
+
+      if (question.type === "MULTI-SELECT") {
+        const selected = values[topic]
+        if (!Array.isArray(selected) || selected.length === 0) {
+          ctx.addIssue({
+            code: "custom",
+            path: [topic],
+            message: "Select at least one option",
+          })
+        }
+      }
+    }
+
     const selectedSpecies = values.species
     const counts = values.speciesAgeGroup
 
