@@ -85,9 +85,9 @@ export const FEATURED_SPECIES: FeaturedSpecies[] = [
     stripe: ["#8fa89c", "#748f82"],
     tags: ["Rivers", "Estuaries", "Ganga", "Hooghly", "Bhagirathi"],
     image:
-      "https://rudra-service.s3.ap-south-1.amazonaws.com/platform-assets/species/ganges-river-dolphin-adult.jpg",
+      "https://files.rudratracker.org/platform-assets/species/ganges-river-dolphin-adult.jpg",
     blurb:
-      "India's National Aquatic Animal. Nearly blind, it hunts by echolocation in the muddy Ganga–Bhagirathi–Hooghly, surfacing at an angle to breathe.",
+      "India's National Aquatic Animal. Nearly blind, it hunts by echolocation in the muddy Ganga-Bhagirathi-Hooghly, surfacing at an angle to breathe.",
   },
   {
     key: "irrawaddy-dolphin",
@@ -98,7 +98,7 @@ export const FEATURED_SPECIES: FeaturedSpecies[] = [
     stripe: ["#a8946a", "#8f7a52"],
     tags: ["Estuaries", "Sundarbans", "Brackish water", "Chilika Lake"],
     image:
-      "https://rudra-service.s3.ap-south-1.amazonaws.com/platform-assets/species/irrawaddy-dolphin-adult.jpg",
+      "https://files.rudratracker.org/platform-assets/species/irrawaddy-dolphin-adult.jpg",
     blurb:
       "A blunt-headed dolphin of brackish water, known for spitting to herd fish. In this region it uses the Sundarbans' tidal channels.",
   },
@@ -111,7 +111,7 @@ export const FEATURED_SPECIES: FeaturedSpecies[] = [
     stripe: ["#7ba0a8", "#648b93"],
     tags: ["Rivers", "Wetlands", "Sundarbans", "Mangroves"],
     image:
-      "https://rudra-service.s3.ap-south-1.amazonaws.com/platform-assets/species/smooth-coated-otter-adult.jpg",
+      "https://files.rudratracker.org/platform-assets/species/smooth-coated-otter-adult.jpg",
     blurb:
       "A social, cooperative hunter of rivers, mangroves, and wetlands. In the Sundarbans it is a top predator and a sign of wetland health.",
   },
@@ -124,7 +124,7 @@ export const FEATURED_SPECIES: FeaturedSpecies[] = [
     stripe: ["#9a8f6e", "#7d7255"],
     tags: ["Rivers", "Migratory", "Hooghly", "Bhagirathi", "Mahananda"],
     image:
-      "https://rudra-service.s3.ap-south-1.amazonaws.com/platform-assets/species/gharial-adult-male.jpg",
+      "https://files.rudratracker.org/platform-assets/species/gharial-adult-male.jpg",
     blurb:
       "A fish-eating crocodilian with a needle-thin snout. Resident numbers here are rare; most records are long-range migrants moving down the Ganges.",
   },
@@ -137,7 +137,7 @@ export const FEATURED_SPECIES: FeaturedSpecies[] = [
     stripe: ["#6f9a8a", "#587d6e"],
     tags: ["Rivers", "Wetlands", "Hooghly", "Bhagirathi"],
     image:
-      "https://rudra-service.s3.ap-south-1.amazonaws.com/platform-assets/species/marsh-crocodile-adult.jpg",
+      "https://files.rudratracker.org/platform-assets/species/marsh-crocodile-adult.jpg",
     blurb:
       "The broad-snouted mugger of slow water, ponds, and riverbanks. Sightings along the Hooghly and Bhagirathi have been rising after decades of decline.",
   },
